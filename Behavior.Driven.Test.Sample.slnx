@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/SolutionFolder/">
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Todo/Todo.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/Integration/Integration.csproj" />
+    <Project Path="test/Unit/Unit.csproj" />
+  </Folder>
+</Solution>

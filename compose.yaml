@@ -1,0 +1,29 @@
+﻿services:
+  todo:
+    image: todo
+    build:
+      context: .
+      dockerfile: src/Todo/Dockerfile
+    ports:
+      - "8080:8080"
+      - "8081:8081"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,6533;Database=TodoDb;User Id=sa;Password=YourStrong!Password;TrustServerCertificate=True;
+    depends_on:
+        - sqlserver
+    
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver
+    ports:
+      - "6533:6533"
+    environment:
+      SA_PASSWORD: "YourStrong!Password"
+      ACCEPT_EULA: "Y"
+      MSSQL_TCP_PORT: 6533
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+volumes:
+  sqlserver-data: 
